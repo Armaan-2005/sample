@@ -1,0 +1,27 @@
+version: 0.2
+
+phases:
+  install:
+    commands:
+      - echo "Installing dependencies"
+
+  pre_build:
+    commands:
+      - echo "Validating source files"
+      - test -f index.html
+
+  build:
+    commands:
+      - echo "Building application"
+      - mkdir -p dist
+      - cp index.html dist/
+
+  post_build:
+    commands:
+      - echo "Build completed successfully"
+      - ls -l dist/
+
+artifacts:
+  files:
+    - '**/*'
+  base-directory: dist
